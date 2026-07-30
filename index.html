@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Good Company investor pitch - a better home-care experience for an ageing Australia.">
+<title>Good Company - Aged-care investor pitch</title>
+<style>
+  :root{
+    --paper:#F4F2EC; --paper-2:#FBFAF6; --card:#FFFFFF;
+    --ink:#17251F; --ink-soft:#54655C; --ink-faint:#718078;
+    --pine:#10453B; --pine-deep:#0A322A; --sage:#49755F;
+    --honey:#D69A4C; --honey-soft:#F6E2C3; --rust:#C6603B;
+    --line:#E5E1D6; --line-strong:#D3CDBD; --good:#2E7D5B; --bad:#B85436;
+    --ndis:#C77A1F; --aged:#2E7D5B; --fusion:#5B6FB5;
+    --shadow:0 1px 2px rgba(16,40,32,.05),0 12px 38px rgba(16,40,32,.08);
+    --shadow-strong:0 22px 70px rgba(7,34,27,.18);
+    --mono:ui-monospace,"SF Mono","Cascadia Code","JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --paper:#0D1512; --paper-2:#121D18; --card:#16231D;
+    --ink:#E9F0EC; --ink-soft:#A4B8AE; --ink-faint:#7F9489;
+    --pine:#155448; --pine-deep:#0A322A; --sage:#7FB69B;
+    --honey:#E2A85C; --honey-soft:#3B3021; --rust:#E07B52;
+    --line:#26362E; --line-strong:#385045; --good:#5FBE8E; --bad:#E48159;
+    --shadow:0 1px 2px rgba(0,0,0,.28),0 14px 42px rgba(0,0,0,.26);
+    --shadow-strong:0 24px 72px rgba(0,0,0,.42);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+  button,input{font:inherit}
+  button{color:inherit}
+  :focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+  .mono{font-family:var(--mono)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);font-weight:700}
+  .muted{color:var(--ink-soft)}
+  .small{font-size:12px}
+  .nowrap{white-space:nowrap}
+
+  .app{height:100%;display:grid;grid-template-columns:224px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr) 58px}
+  .topbar{grid-column:1/-1;display:flex;align-items:center;gap:13px;padding:0 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);z-index:20}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(145deg,var(--pine),var(--pine-deep));color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;flex:none}
+  .brand-copy{min-width:0}
+  .brand-copy b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em}
+  .brand-copy span{display:block;font-size:10.5px;color:var(--ink-faint);white-space:nowrap}
+  .top-progress{height:3px;background:var(--line);border-radius:999px;overflow:hidden;flex:1;max-width:480px;margin-left:auto}
+  .top-progress i{display:block;height:100%;width:12.5%;background:var(--honey);transition:width .35s ease}
+  .top-actions{display:flex;gap:7px}
+  .iconbtn{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);display:grid;place-items:center;cursor:pointer;font-size:15px}
+  .iconbtn:hover{border-color:var(--line-strong);background:var(--card)}
+
+  .sidebar{grid-row:2/4;background:var(--pine-deep);color:#BFD0C7;padding:18px 12px 14px;display:flex;flex-direction:column;min-height:0}
+  .nav-label{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#78968A;padding:3px 10px 10px}
+  .chapter-nav{display:flex;flex-direction:column;gap:3px}
+  .chapter-nav button{border:0;background:transparent;color:#AFC1B8;padding:10px 10px;border-radius:9px;text-align:left;cursor:pointer;display:grid;grid-template-columns:25px 1fr;align-items:center;gap:7px;font-size:12.5px}
+  .chapter-nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+  .chapter-nav button[aria-current="page"]{background:rgba(255,255,255,.11);color:#fff;font-weight:700}
+  .chapter-nav .num{font-family:var(--mono);font-size:9px;color:#779589}
+  .chapter-nav button[aria-current="page"] .num{color:var(--honey)}
+  .side-thesis{margin-top:auto;border-top:1px solid rgba(255,255,255,.12);padding:14px 10px 0;font-size:11px;color:#88A097;line-height:1.5}
+  .side-thesis b{color:#E3EEE8}
+
+  .stage{grid-column:2;grid-row:2;overflow:auto;scrollbar-gutter:stable;background:
+    radial-gradient(circle at 94% 8%,color-mix(in srgb,var(--honey) 9%,transparent),transparent 28%),
+    var(--paper)}
+  .pitch-slide{display:none;min-height:100%;padding:clamp(28px,4vw,54px) clamp(28px,5vw,72px) 44px;animation:enter .38s ease both}
+  .pitch-slide.active{display:block}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .slide-head{max-width:1120px;margin:0 auto 26px}
+  .slide-head h1{font-size:clamp(34px,4.3vw,64px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 12px;font-weight:760;max-width:1040px}
+  .slide-head h2{font-size:clamp(28px,3.5vw,48px);line-height:1.06;letter-spacing:-.038em;margin:8px 0 10px;font-weight:750;max-width:1060px}
+  .lede{font-size:clamp(15px,1.5vw,19px);color:var(--ink-soft);max-width:890px;margin:0}
+  .content{max-width:1120px;margin:0 auto}
+
+  .bottom{grid-column:2;grid-row:3;border-top:1px solid var(--line);background:var(--paper);display:flex;align-items:center;padding:0 18px;gap:12px;z-index:15}
+  .navbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 13px;cursor:pointer;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px}
+  .navbtn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+  .navbtn.primary{background:var(--pine);border-color:var(--pine);color:#fff}
+  .stepmeta{margin-right:auto;font-size:11px;color:var(--ink-faint)}
+  .stepmeta b{color:var(--ink);font-family:var(--mono)}
+  .modebtn{border:0;background:transparent;color:var(--ink-soft);font-size:11px;cursor:pointer;padding:7px}
+  .key{font-family:var(--mono);font-size:9px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--ink-faint)}
+
+  .thesis-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(330px,.78fr);gap:24px;align-items:stretch}
+  .hero-panel{background:var(--pine-deep);color:#fff;border-radius:24px;padding:clamp(26px,4vw,48px);min-height:390px;position:relative;overflow:hidden;box-shadow:var(--shadow-strong)}
+  .hero-panel:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(255,255,255,.12);right:-160px;top:-150px;box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.018)}
+  .hero-panel .eyebrow{color:#9FC2B2}
+  .hero-panel h1{font-size:clamp(38px,5vw,70px);line-height:1;letter-spacing:-.048em;margin:16px 0 20px;max-width:780px;position:relative;z-index:1}
+  .hero-panel p{font-size:17px;color:#C7D8D0;max-width:650px;position:relative;z-index:1}
+  .hero-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;position:relative;z-index:1}
+  .hero-proof span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 11px;font-size:11px;color:#E5EFEA;background:rgba(255,255,255,.045)}
+  .thesis-stack{display:grid;gap:12px}
+  .thesis-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:40px 1fr;gap:13px;align-items:start}
+  .thesis-card .badge{width:40px;height:40px;border-radius:12px;background:var(--honey-soft);display:grid;place-items:center;font-family:var(--mono);font-weight:800;color:var(--pine)}
+  .thesis-card h3{font-size:17px;margin:1px 0 4px}
+  .thesis-card p{font-size:12.5px;color:var(--ink-soft);margin:0}
+
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .problem-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+  .problem-card .n{font-family:var(--mono);font-size:10px;color:var(--honey);font-weight:800}
+  .problem-card h3{font-size:20px;margin:12px 0 7px}
+  .problem-card p{font-size:13px;color:var(--ink-soft);margin:0}
+  .failure-chain{margin-top:18px;background:var(--paper-2);border:1px solid var(--line);border-radius:17px;padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+  .failure-chain:before{content:"";position:absolute;left:11%;right:11%;top:39px;height:2px;background:var(--line-strong);z-index:0}
+  .chain-step{position:relative;z-index:1;text-align:center;font-size:12px;font-weight:700}
+  .chain-step i{display:grid;width:34px;height:34px;border-radius:50%;place-items:center;margin:0 auto 10px;background:var(--card);border:2px solid var(--honey);font-family:var(--mono);font-style:normal;position:relative;z-index:1}
+  .problem-conclusion{margin-top:18px;border-left:4px solid var(--honey);padding:14px 18px;background:color-mix(in srgb,var(--honey) 9%,var(--card));border-radius:0 12px 12px 0;font-size:15px}
+
+  .experience-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:24px;align-items:start}
+  .device{background:var(--pine-deep);border-radius:28px;padding:12px;box-shadow:var(--shadow-strong)}
+  .screen{background:var(--paper-2);border-radius:18px;min-height:420px;padding:22px;color:var(--ink)}
+  .appbar{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--sage);font-weight:700;margin-bottom:20px}
+  .statusdot{display:inline-block;width:7px;height:7px;background:var(--good);border-radius:50%;margin-right:5px}
+  .app-question{font-size:clamp(24px,2.4vw,34px);font-weight:760;letter-spacing:-.035em;line-height:1.06;margin:0 0 8px}
+  .app-sub{font-size:12px;color:var(--ink-soft);margin:0}
+  .voice-row{display:grid;grid-template-columns:136px 1fr;gap:16px;margin-top:20px;align-items:stretch}
+  .voicebtn{border:0;border-radius:18px;background:var(--honey);color:var(--pine-deep);cursor:pointer;display:flex;min-height:142px;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-family:var(--mono);font-weight:800;font-size:10px;letter-spacing:.05em}
+  .voicebtn:hover{filter:saturate(1.08);transform:translateY(-1px)}
+  .voicebtn.listening{animation:pulse 1s infinite;background:var(--rust);color:#fff}
+  @keyframes pulse{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--rust) 17%,transparent)}}
+  .mic{width:34px;height:48px;border-radius:18px;background:currentColor;position:relative}
+  .mic:after{content:"";position:absolute;width:4px;height:15px;left:15px;bottom:-12px;background:currentColor;box-shadow:-10px 10px 0 -1px currentColor,10px 10px 0 -1px currentColor}
+  .transcript{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:15px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .transcript .label,.match-card .label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--sage);font-weight:800}
+  .transcript p{font-size:16px;font-weight:700;line-height:1.35;margin:8px 0 0}
+  .request-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 9px;font-size:10px;cursor:pointer;color:var(--ink-soft)}
+  .chip:hover,.chip.on{border-color:var(--sage);color:var(--ink);background:var(--paper-2)}
+  .match-card{margin-top:14px;border:1px solid color-mix(in srgb,var(--sage) 35%,var(--line));background:color-mix(in srgb,var(--sage) 8%,var(--card));border-radius:15px;padding:15px}
+  .match-top{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-top:7px}
+  .match-name{font-size:19px;font-weight:760}
+  .match-time{font-size:12px;color:var(--ink-soft)}
+  .match-score{font-family:var(--mono);font-size:11px;background:var(--pine);color:#fff;border-radius:999px;padding:5px 8px;white-space:nowrap}
+  .reason-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .reason-chips span{font-size:9.5px;font-family:var(--mono);font-weight:700;color:var(--pine);background:var(--honey-soft);border-radius:999px;padding:5px 8px}
+  .mini-actions{display:flex;gap:8px;margin-top:13px}
+  .mini-actions button{border:1px solid var(--line);border-radius:9px;background:var(--card);padding:7px 10px;font-size:10px;font-weight:750;cursor:pointer}
+  .mini-actions .primary{background:var(--pine);border-color:var(--pine);color:#fff}
+  .experience-copy{display:grid;gap:10px}
+  .experience-point{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
+  .experience-point .num{width:34px;height:34px;border-radius:10px;background:var(--honey-soft);display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:800}
+  .experience-point h3{font-size:15px;margin:0 0 3px}
+  .experience-point p{font-size:11.5px;color:var(--ink-soft);margin:0}
+  .signal-card{background:var(--honey-soft);border:1px solid color-mix(in srgb,var(--honey) 35%,var(--line));border-radius:15px;padding:16px;margin-top:2px}
+  .signal-card b{display:block;font-size:16px;margin:6px 0}
+  .signal-card p{font-family:var(--mono);font-size:10px;color:var(--pine);font-weight:700;margin:0;line-height:1.7}
+
+  .helper-layout{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);gap:24px}
+  .helper-controls{display:grid;gap:12px}
+  .control-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}
+  .control-card h3{font-size:14px;margin:0 0 10px}
+  .toggle-row{display:flex;gap:7px;flex-wrap:wrap}
+  .toggle-chip{border:1px solid var(--line);background:var(--paper-2);border-radius:9px;padding:8px 10px;font-size:11px;cursor:pointer}
+  .toggle-chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  .range-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px}
+  .range-top b{font-family:var(--mono);color:var(--sage)}
+  input[type=range]{width:100%;accent-color:var(--honey)}
+  .helper-phone .screen{min-height:540px}
+  .availability{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--honey-soft);border-radius:10px;padding:9px 11px;font-family:var(--mono);font-size:9.5px;font-weight:800;color:var(--pine);margin-bottom:14px}
+  .opportunity{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px}
+  .opp-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+  .opportunity h3{font-size:20px;margin:5px 0 3px}
+  .opportunity p{font-size:12px;color:var(--ink-soft);margin:0}
+  .why{font-family:var(--mono);font-size:10px;color:var(--pine);font-weight:750;margin-top:15px}
+  .eligible{font-family:var(--mono);font-size:10px;border-radius:999px;padding:5px 8px;background:var(--honey-soft);color:var(--pine);white-space:nowrap}
+  .eligible.no{background:color-mix(in srgb,var(--bad) 13%,var(--card));color:var(--bad)}
+  .accept-row{display:flex;gap:8px;margin-top:15px}
+  .accept-row button{border:1px solid var(--line);background:var(--paper-2);border-radius:9px;padding:9px 13px;font-size:11px;font-weight:750;cursor:pointer}
+  .accept-row .accept{background:var(--pine);color:#fff;border-color:var(--pine)}
+  .work-outlook{display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:center;margin-top:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--sage) 28%,var(--line));border-radius:13px;background:color-mix(in srgb,var(--sage) 9%,var(--card))}
+  .work-outlook .label{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--sage)}
+  .work-outlook .hours{margin-top:3px;font-size:20px;font-weight:780;letter-spacing:-.03em}
+  .work-outlook .income{font-size:13px;font-weight:750;color:var(--pine);text-align:right}
+  .work-outlook .demand,.work-outlook .tip{font-size:10.5px;color:var(--ink-soft)}
+  .work-outlook .tip{text-align:right}
+  .work-outlook .estimate-note{grid-column:1/-1;padding-top:7px;border-top:1px solid var(--line);font-size:9px;color:var(--ink-faint)}
+  .postvisit{display:grid;grid-template-columns:1.4fr .8fr;gap:10px;margin-top:12px}
+  .post-card{border-radius:12px;padding:12px;background:var(--honey-soft);font-size:11px}
+  .post-card b{display:block;margin-bottom:3px}
+  .post-card.pay{background:color-mix(in srgb,var(--sage) 10%,var(--card));border:1px solid color-mix(in srgb,var(--sage) 28%,var(--line))}
+
+  .engine{display:grid;grid-template-columns:1fr 170px 1fr;gap:18px;align-items:stretch}
+  .signal-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .signal-panel h3{font-size:19px;margin:7px 0 3px}
+  .signal-panel>p{font-size:12px;color:var(--ink-soft);margin:0 0 16px}
+  .signal-list{display:grid;gap:8px}
+  .signal-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+  .signal-item:last-child{border-bottom:0}
+  .signal-item span:last-child{font-family:var(--mono);font-size:10px;color:var(--sage);font-weight:800;text-align:right}
+  .score-column{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px}
+  .score-ring{--score:94;width:138px;height:138px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--honey) calc(var(--score)*1%),var(--line) 0);position:relative}
+  .score-ring:before{content:"";position:absolute;inset:11px;background:var(--paper);border-radius:50%}
+  .score-ring span{position:relative;text-align:center}
+  .score-ring b{display:block;font-size:31px;letter-spacing:-.04em}
+  .score-ring small{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--ink-faint)}
+  .score-column .arrow{font-size:28px;color:var(--sage)}
+  .priority{display:flex;justify-content:center;gap:7px;margin-top:17px;flex-wrap:wrap}
+  .priority button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 11px;font-size:10.5px;cursor:pointer}
+  .priority button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  .engine-note{text-align:center;color:var(--ink-soft);font-size:11px;margin-top:13px}
+
+  .economics{display:grid;grid-template-columns:285px 1fr;gap:20px;align-items:start}
+  .econ-controls{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}
+  .econ-controls h3{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 14px}
+  .model-toggle{display:grid;gap:6px}
+  .model-toggle button{border:1px solid var(--line);background:var(--paper-2);border-radius:10px;padding:10px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;font-size:12px}
+  .model-toggle button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  .scale-control{margin-top:18px}
+  .econ-main{display:grid;gap:13px}
+  .econ-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .econ-kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;border-top:3px solid var(--honey);box-shadow:var(--shadow)}
+  .econ-kpi .k{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+  .econ-kpi .v{font-size:clamp(23px,2.5vw,34px);font-weight:770;letter-spacing:-.04em;margin-top:5px}
+  .econ-kpi .n{font-size:10.5px;color:var(--ink-soft);margin-top:4px}
+  .econ-chart{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}
+  .econ-chart h3{font-size:14px;margin:0 0 14px}
+  .revenue-logic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .revenue-lever{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px}
+  .revenue-lever b{font-size:12px;display:block;margin-bottom:4px}
+  .revenue-lever span{font-size:10.5px;color:var(--ink-soft)}
+  .bar-row{display:grid;grid-template-columns:78px 1fr 42px;gap:10px;align-items:center;margin:12px 0;font-size:11px}
+  .track{height:13px;background:var(--line);border-radius:999px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:999px}
+  .econ-verdict{background:var(--honey-soft);border-radius:14px;padding:14px 16px;font-size:12px;border:1px solid color-mix(in srgb,var(--honey) 35%,var(--line))}
+
+  .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .launch-path,.moat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}
+  .launch-path h3,.moat h3{font-size:19px;margin:7px 0 15px}
+  .path-list{display:grid;gap:7px}
+  .path-step{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line);cursor:pointer}
+  .path-step:hover,.path-step.on{border-color:var(--sage);background:color-mix(in srgb,var(--sage) 7%,var(--card))}
+  .path-step i{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--honey);font-weight:800;padding-top:2px}
+  .path-step b{font-size:13px;display:block}
+  .path-step span{font-size:10.5px;color:var(--ink-soft)}
+  .moat-core{border-radius:16px;background:var(--pine-deep);color:#fff;padding:20px 16px;text-align:center;margin:12px auto;width:min(100%,260px)}
+  .moat-core b{font-size:18px;display:block}
+  .moat-core span{display:block;margin-top:5px;font-size:10px;line-height:1.45;color:#AFC6BB;white-space:normal;overflow-wrap:break-word}
+  .moat-orbit{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .moat-node{border:1px solid var(--line);border-radius:11px;padding:11px;background:var(--paper-2)}
+  .moat-node b{font-size:12px;display:block}
+  .moat-node span{font-size:10px;color:var(--ink-soft)}
+  .triple-gate{margin-top:16px;background:var(--pine);color:#fff;border-radius:14px;padding:14px;display:flex;justify-content:center;gap:11px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;font-weight:800}
+  .triple-gate span:not(:last-child):after{content:" + ";color:var(--honey);margin-left:11px}
+
+  .ask-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ask-hero{background:var(--pine-deep);color:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow-strong)}
+  .ask-hero .eyebrow{color:#9FC2B2}
+  .ask-amount{font-size:clamp(46px,6vw,76px);letter-spacing:-.055em;line-height:1;font-weight:780;margin:16px 0 8px}
+  .ask-hero p{color:#BCD0C6;margin:0;max-width:520px}
+  .ask-principle{border-top:1px solid rgba(255,255,255,.14);margin-top:25px;padding-top:19px;font-size:16px}
+  .allocation{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .allocation h3{font-size:19px;margin:0 0 17px}
+  .allocation-row{margin-bottom:17px}
+  .allocation-row .top{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:6px}
+  .allocation-row .top b:last-child{font-family:var(--mono);color:var(--sage)}
+  .allocation-row p{font-size:10.5px;color:var(--ink-soft);margin:5px 0 0}
+  .closing{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--paper-2);padding:22px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+  .closing h3{font-size:clamp(23px,2.5vw,34px);letter-spacing:-.03em;margin:0 0 5px}
+  .closing p{font-size:12px;color:var(--ink-soft);margin:0}
+  .close-btn{border:0;background:var(--honey);color:var(--pine-deep);border-radius:11px;padding:12px 17px;font-weight:800;cursor:pointer}
+
+  .drawer{position:fixed;right:0;top:0;bottom:0;width:min(420px,92vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.18);z-index:50;transform:translateX(102%);transition:transform .25s ease;padding:22px;overflow:auto}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .drawer h2{font-size:22px;margin:0}
+  .drawer h3{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:22px 0 9px}
+  .drawer p,.drawer li{font-size:12px;color:var(--ink-soft)}
+  .drawer li{margin-bottom:8px}
+  .drawer .close{border:1px solid var(--line);background:var(--paper-2);border-radius:9px;width:34px;height:34px;cursor:pointer}
+  .drawer-note{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:13px}
+  .scrim{position:fixed;inset:0;background:rgba(4,16,12,.38);z-index:45;display:none}
+  .scrim.on{display:block}
+  .toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,18px);background:var(--pine-deep);color:#fff;border-radius:999px;padding:9px 14px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  body.presenter .app{grid-template-columns:0 minmax(0,1fr)}
+  body.presenter .sidebar{display:none}
+  body.presenter .brand-copy span{display:none}
+  body.presenter .pitch-slide{padding-left:clamp(40px,6vw,92px);padding-right:clamp(40px,6vw,92px)}
+
+  @media (max-width:900px){
+    body{overflow:auto}
+    .app{height:auto;min-height:100%;display:block}
+    .topbar{position:sticky;top:0;height:58px}
+    .top-progress{display:none}
+    .sidebar{display:none}
+    .stage{overflow:visible}
+    .pitch-slide{min-height:calc(100vh - 116px);padding:28px 18px 40px}
+    .bottom{position:sticky;bottom:0;height:58px}
+    .modebtn,.key{display:none}
+    .thesis-grid,.experience-grid,.helper-layout,.economics,.proof-grid,.ask-grid{grid-template-columns:1fr}
+    .problem-grid{grid-template-columns:1fr}
+    .failure-chain{grid-template-columns:1fr;gap:10px}
+    .failure-chain:before{display:none}
+    .chain-step{display:flex;align-items:center;gap:10px;text-align:left}
+    .chain-step i{margin:0}
+    .engine{grid-template-columns:1fr}
+    .score-column{flex-direction:row}
+    .econ-kpis{grid-template-columns:1fr 1fr}
+    .revenue-logic{grid-template-columns:1fr}
+    .voice-row{grid-template-columns:112px 1fr}
+    .closing{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .brand-copy span{display:none}
+    .top-actions .evidence-label{display:none}
+    .slide-head h1{font-size:34px}
+    .voice-row{grid-template-columns:1fr}
+    .voicebtn{min-height:105px}
+    .experience-copy{grid-template-columns:1fr}
+    .econ-kpis{grid-template-columns:1fr}
+    .work-outlook{grid-template-columns:1fr}
+    .work-outlook .income,.work-outlook .tip{text-align:left}
+    .work-outlook .estimate-note{grid-column:1}
+    .postvisit{grid-template-columns:1fr}
+    .bottom{padding:0 10px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media print{
+    body{overflow:visible;background:#fff}
+    .topbar,.sidebar,.bottom,.drawer,.scrim,.toast{display:none!important}
+    .app{display:block}
+    .stage{overflow:visible}
+    .pitch-slide{display:block!important;page-break-after:always;min-height:100vh;padding:40px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">↗</span>
+      <span class="brand-copy"><b>GOOD COMPANY</b><span>Aged-care investor overview · July 2026</span></span>
+    </div>
+    <div class="top-progress" aria-hidden="true"><i id="progressFill"></i></div>
+    <div class="top-actions">
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle colour theme" title="Toggle colour theme">◐</button>
+      <button class="iconbtn" id="evidenceBtn" aria-label="Open evidence and assumptions" title="Evidence"><span class="evidence-label">≡</span></button>
+      <button class="iconbtn" id="fullBtn" aria-label="Enter full screen" title="Full screen">⛶</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" aria-label="Pitch chapters">
+    <div class="nav-label">The investment case</div>
+    <nav class="chapter-nav" id="chapterNav">
+      <button data-route="thesis" aria-current="page"><span class="num">01</span><span>The thesis</span></button>
+      <button data-route="problem"><span class="num">02</span><span>Why aged care</span></button>
+      <button data-route="recipient"><span class="num">03</span><span>The experience of receiving support</span></button>
+      <button data-route="helper"><span class="num">04</span><span>The care worker experience</span></button>
+      <button data-route="matching"><span class="num">05</span><span>The match</span></button>
+      <button data-route="economics"><span class="num">06</span><span>Business model</span></button>
+      <button data-route="proof"><span class="num">07</span><span>Proof and moat</span></button>
+      <button data-route="invest"><span class="num">08</span><span>The investment</span></button>
+    </nav>
+    <div class="side-thesis"><b>Aged care first.</b><br>A market people understand, entered with a care company that technology makes safer and easier to run.</div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <section class="pitch-slide active" data-route="thesis" aria-labelledby="title-thesis">
+      <div class="content thesis-grid">
+        <div class="hero-panel">
+          <div class="eyebrow">The aged-care thesis</div>
+          <h1 id="title-thesis">A better way to grow older at home</h1>
+          <p>Good Company is a technology-enabled aged-care provider built around trusted local relationships, visible continuity and one accessible place for older people and families.</p>
+          <div class="hero-proof">
+            <span>Support at Home</span><span>Curated workforce</span><span>Human fallback</span><span>Assistive AI</span>
+          </div>
+        </div>
+        <div class="thesis-stack" aria-label="Three pillars">
+          <article class="thesis-card"><span class="badge">01</span><div><h3>Human care</h3><p>A real person is accountable when a visit changes, a worker cancels or safety concerns arise.</p></div></article>
+          <article class="thesis-card"><span class="badge">02</span><div><h3>Measured trust</h3><p>Credentials, continuity, preferences, incidents and service recovery become a longitudinal quality graph.</p></div></article>
+          <article class="thesis-card"><span class="badge">03</span><div><h3>One place</h3><p>Services, schedules, messages, budgets and support - accessible by voice, large touch controls, family proxy or phone.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pitch-slide" data-route="problem" aria-labelledby="title-problem">
+      <header class="slide-head">
+        <div class="eyebrow">Why aged care first</div>
+        <h2 id="title-problem">The demand story needs almost no explanation</h2>
+        <p class="lede">People understand an ageing population, want to remain at home, and know how quickly coordinating care can become a family responsibility.</p>
+      </header>
+      <div class="content">
+        <div class="problem-grid">
+          <article class="problem-card"><span class="n">01 · INTUITIVE DEMAND</span><h3>Ageing is visible and inevitable</h3><p>Investors, older people and families immediately understand the need for more care at home and the consequences when it fails.</p></article>
+          <article class="problem-card"><span class="n">02 · A CLEAR BUYER</span><h3>The decision-maker is identifiable</h3><p>An older person, an adult child or a family carer is already trying to coordinate help, often after a health change or hospital visit.</p></article>
+          <article class="problem-card"><span class="n">03 · A MARKET RESET</span><h3>Support at Home creates movement</h3><p>New funding rules, provider pressure and transition churn create a moment to win families and workers with a simpler experience.</p></article>
+        </div>
+        <div class="failure-chain" aria-label="Typical failure chain">
+          <div class="chain-step"><i>1</i><span>Daily life starts needing help</span></div>
+          <div class="chain-step"><i>2</i><span>The family navigates the system</span></div>
+          <div class="chain-step"><i>3</i><span>Workers and information rotate</span></div>
+          <div class="chain-step"><i>4</i><span>Confidence at home erodes</span></div>
+        </div>
+        <div class="problem-conclusion"><b>This is a go-to-market decision, not an economics claim.</b> Market testing indicates aged care is easier to explain, easier to trust and easier to sell than entering through an opaque and publicly contested NDIS market.</div>
+      </div>
+    </section>
+
+    <section class="pitch-slide" data-route="recipient" aria-labelledby="title-recipient">
+      <header class="slide-head">
+        <div class="eyebrow">The experience of receiving support · interactive</div>
+        <h2 id="title-recipient">Ask for the care you need - in your own words</h2>
+        <p class="lede">Voice, large type and human backup turn personal preferences into useful demand signals.</p>
+      </header>
+      <div class="content experience-grid">
+        <div>
+          <div class="device" aria-label="Illustrative application for a person receiving support">
+            <div class="screen">
+              <div class="appbar"><span>GOOD COMPANY</span><span><i class="statusdot"></i>HUMAN SUPPORT ONLINE</span></div>
+              <h3 class="app-question">What would you like help with?</h3>
+              <p class="app-sub" id="voiceHint">Use the microphone, or choose an example request below.</p>
+              <div class="voice-row">
+                <button class="voicebtn" id="voiceBtn" aria-label="Speak a care request"><span class="mic" aria-hidden="true"></span><span id="voiceBtnLabel">TAP TO SPEAK</span></button>
+                <div class="transcript">
+                  <span class="label">I HEARD</span>
+                  <p id="transcriptText">“Tuesday morning. Someone I know, who can cook with me.”</p>
+                </div>
+              </div>
+              <div class="request-presets" aria-label="Example requests">
+                <button class="chip on" data-request="Tuesday morning. Someone I know, who can cook with me.">Familiar + cooking</button>
+                <button class="chip" data-request="Tomorrow afternoon. I need help getting to an appointment.">Appointment</button>
+                <button class="chip" data-request="This week. Someone who speaks Greek and can visit regularly.">Language + continuity</button>
+              </div>
+              <div class="match-card" aria-live="polite">
+                <span class="label">BEST MATCH</span>
+                <div class="match-top">
+                  <div><div class="match-name" id="recipientMatchName">Jordan M.</div><div class="match-time" id="recipientMatchTime">Tuesday · 10:00 am · 12 minutes away</div></div>
+                  <span class="match-score" id="recipientScore">94% fit</span>
+                </div>
+                <div class="reason-chips" id="recipientReasons"><span>known care worker</span><span>cooking support</span><span>inside preferred time</span></div>
+                <div class="mini-actions"><button class="primary" id="hearBtn">Hear details</button><button id="humanBtn">Talk to a person</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="request-presets small"><span class="muted">Illustrative product concept. Voice support uses the browser when available and a scripted fallback otherwise.</span></div>
+        </div>
+        <div class="experience-copy">
+          <article class="experience-point"><span class="num">1</span><div><h3>Voice first</h3><p>Natural language replaces menus and small controls. Touch remains available, but it is not the price of access.</p></div></article>
+          <article class="experience-point"><span class="num">2</span><div><h3>Continuity first</h3><p>Known care workers are considered before unfamiliar options, because repeated relationships are the product.</p></div></article>
+          <article class="experience-point"><span class="num">3</span><div><h3>Visible fit</h3><p>The person can hear or read why a match suits the request - and reject the recommendation.</p></div></article>
+          <article class="experience-point"><span class="num">4</span><div><h3>Human backup</h3><p>One-tap phone support and optional family or proxy access remain visible throughout.</p></div></article>
+          <div class="signal-card"><span class="eyebrow">Demand becomes structured</span><b>The request carries more than a time slot.</b><p id="demandSignals">need · time · location · continuity · accessibility · urgency</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pitch-slide" data-route="helper" aria-labelledby="title-helper">
+      <header class="slide-head">
+        <div class="eyebrow">The care worker experience · interactive</div>
+        <h2 id="title-helper">See work that fits - and keep care human</h2>
+        <p class="lede">Relevant shifts, transparent reasons and less administration make good care workers easier to attract and retain.</p>
+      </header>
+      <div class="content helper-layout">
+        <div class="helper-controls">
+          <div class="control-card">
+            <h3>Availability</h3>
+            <div class="toggle-row" id="availabilityToggles">
+              <button class="toggle-chip on" aria-pressed="true" data-time="morning">Morning</button>
+              <button class="toggle-chip" aria-pressed="false" data-time="afternoon">Afternoon</button>
+              <button class="toggle-chip" aria-pressed="false" data-time="evening">Evening</button>
+            </div>
+          </div>
+          <div class="control-card">
+            <div class="range-top"><span>Maximum travel</span><b><span id="radiusValue">8</span> km</b></div>
+            <input type="range" id="radiusRange" min="2" max="20" value="8" step="1" aria-label="Maximum travel distance">
+          </div>
+          <div class="control-card">
+            <h3>Skills and preferences</h3>
+            <div class="toggle-row" id="skillToggles">
+              <button class="toggle-chip" aria-pressed="true" data-skill="cooking">Cooking</button>
+              <button class="toggle-chip" aria-pressed="true" data-skill="community">Community access</button>
+              <button class="toggle-chip" aria-pressed="false" data-skill="transport">Transport</button>
+              <button class="toggle-chip" aria-pressed="true" data-skill="recurring">Recurring care</button>
+            </div>
+          </div>
+          <div class="signal-card"><span class="eyebrow">Supply becomes reliable</span><b>Availability is real - not an empty profile.</b><p>hours · travel · skills · preferences · relationship · rate · reliability</p></div>
+        </div>
+        <div class="device helper-phone" aria-label="Illustrative care worker application">
+          <div class="screen">
+            <div class="appbar"><span>GOOD COMPANY · CARE WORKER</span><span>PAY STATUS ✓</span></div>
+            <h3 class="app-question">A shift that fits</h3>
+            <div class="availability"><span id="helperAvailability">AVAILABLE 9:00–2:00</span><span>WITHIN <span id="helperRadius">8</span> KM</span></div>
+            <div class="opportunity">
+              <div class="opp-head">
+                <div><span class="eyebrow">New match</span><h3>Tuesday · 10:00 am · 2 hours</h3><p>4.8 km away · support with cooking</p></div>
+                <span class="eligible" id="eligibleBadge">STRONG FIT</span>
+              </div>
+              <div class="why" id="helperWhy">WHY YOU: known person · cooking skill · inside your hours</div>
+              <div class="accept-row"><button class="accept" id="acceptBtn">Accept</button><button id="declineBtn">Not for me</button></div>
+            </div>
+            <div class="work-outlook" aria-live="polite">
+              <div>
+                <div class="label">WORK OUTLOOK · NEXT 4 WEEKS</div>
+                <div class="hours" id="outlookHours">18-24 hrs/week</div>
+                <div class="demand" id="outlookDemand">High demand within 8 km</div>
+              </div>
+              <div>
+                <div class="income" id="outlookIncome">Estimated $1,050-$1,400/week</div>
+                <div class="tip" id="outlookTip">Open Tuesday afternoons to add approximately 3-5 hours</div>
+              </div>
+              <div class="estimate-note">Estimate based on current local demand. Work and income are not guaranteed.</div>
+            </div>
+            <div class="postvisit">
+              <div class="post-card"><b>● Hold to dictate visit note</b><span class="muted">Structured and checked automatically</span></div>
+              <div class="post-card pay"><b>VISIT SUBMITTED</b><span class="muted">Payment scheduled</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pitch-slide" data-route="matching" aria-labelledby="title-matching">
+      <header class="slide-head">
+        <div class="eyebrow">The operating advantage</div>
+        <h2 id="title-matching">Matching becomes the start of a trusted care relationship</h2>
+        <p class="lede">The recommendation remains explainable and controlled by the older person and family. AI assists the operation; people retain judgement.</p>
+      </header>
+      <div class="content">
+        <div class="engine">
+          <article class="signal-panel">
+            <span class="eyebrow">Older-person signals</span><h3>What matters to this person</h3><p>Captured by voice, touch, family proxy or a human conversation.</p>
+            <div class="signal-list" id="demandList">
+              <div class="signal-item"><span>Support need</span><span>COOKING</span></div>
+              <div class="signal-item"><span>Preferred time</span><span>TUE · MORNING</span></div>
+              <div class="signal-item"><span>Continuity</span><span>KNOWN PERSON</span></div>
+              <div class="signal-item"><span>Accessibility</span><span>VOICE FIRST</span></div>
+            </div>
+          </article>
+          <div class="score-column">
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="score-ring" id="scoreRing"><span><b id="matchScore">94</b><small>MATCH FIT</small></span></div>
+            <div class="arrow" aria-hidden="true">←</div>
+          </div>
+          <article class="signal-panel">
+            <span class="eyebrow">Care worker signals</span><h3>What this care worker can confidently offer</h3><p>Updated from actual availability, distance, skills and relationship history.</p>
+            <div class="signal-list">
+              <div class="signal-item"><span>Availability</span><span id="engineAvailability">MORNING</span></div>
+              <div class="signal-item"><span>Travel radius</span><span id="engineRadius">8 KM</span></div>
+              <div class="signal-item"><span>Skills</span><span id="engineSkills">COOKING + COMMUNITY</span></div>
+              <div class="signal-item"><span>Relationship</span><span>3 PRIOR VISITS</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="priority" id="priorityButtons" aria-label="Matching priority">
+          <button aria-pressed="true" data-priority="continuity">Prioritise continuity</button>
+          <button aria-pressed="false" data-priority="balanced">Balanced recommendation</button>
+          <button aria-pressed="false" data-priority="fastest">Fastest available</button>
+        </div>
+        <p class="engine-note" id="engineNote">Jordan ranks first because an established relationship outweighs a marginally shorter journey.</p>
+      </div>
+    </section>
+
+    <section class="pitch-slide" data-route="economics" aria-labelledby="title-economics">
+      <header class="slide-head">
+        <div class="eyebrow">Aged-care business model · interactive</div>
+        <h2 id="title-economics">A deliberate path to market</h2>
+        <p class="lede">Support at Home funds the base relationship. Delivery efficiency, care-management productivity and private-pay services create the operating upside.</p>
+      </header>
+      <div class="content economics">
+        <aside class="econ-controls">
+          <h3>Operating structure</h3>
+          <div class="model-toggle" id="modelToggle">
+            <button aria-pressed="true" data-model="aged"><span>Aged care</span><b>Chosen focus</b></button>
+            <button aria-pressed="false" data-model="ndis"><span>NDIS</span><b>Comparison only</b></button>
+            <button aria-pressed="false" data-model="fusion"><span>Fused 50/50</span><b>Later option</b></button>
+          </div>
+          <div class="scale-control">
+            <div class="range-top"><span>Participants</span><b id="participantsValue">100</b></div>
+            <input type="range" id="participantsRange" min="20" max="250" value="100" step="1" aria-label="Participants at maturity">
+            <p class="small muted">Move the scale to see contribution after the documented mature overhead base.</p>
+          </div>
+        </aside>
+        <div class="econ-main">
+          <div class="econ-kpis">
+            <div class="econ-kpi"><div class="k">Contribution / participant</div><div class="v" id="econContribution">$6.9k</div><div class="n">annual mature estimate</div></div>
+            <div class="econ-kpi"><div class="k">Fixed overhead</div><div class="v" id="econOverhead">$670k</div><div class="n">mature hub estimate</div></div>
+            <div class="econ-kpi"><div class="k">Break-even</div><div class="v" id="econBreakeven">97</div><div class="n">Support at Home participants</div></div>
+            <div class="econ-kpi"><div class="k">EBITDA at selected scale</div><div class="v" id="econEbitda">$19k</div><div class="n" id="econStatus">just above mature break-even</div></div>
+          </div>
+          <div class="econ-chart">
+            <h3>Break-even context - not the market-selection rule</h3>
+            <div class="bar-row"><span>Aged care</span><div class="track"><i style="width:85.8%;background:var(--aged)"></i></div><b>97</b></div>
+            <div class="bar-row"><span>NDIS</span><div class="track"><i style="width:49.6%;background:var(--ndis)"></i></div><b>56</b></div>
+            <div class="bar-row"><span>Fused</span><div class="track"><i style="width:100%;background:var(--fusion)"></i></div><b>113</b></div>
+          </div>
+          <div class="revenue-logic" aria-label="Aged-care revenue model">
+            <div class="revenue-lever"><b>Delivered supports</b><span>Service margin earned when trusted care workers deliver funded or private hours.</span></div>
+            <div class="revenue-lever"><b>Care management</b><span>Funding is capped at 10% of the Support at Home budget, making productivity decisive.</span></div>
+            <div class="revenue-lever"><b>Private pay</b><span>Additional hours and family-funded services provide options beyond government funding.</span></div>
+          </div>
+          <div class="econ-verdict" id="econVerdict"><b>Decision: aged care first.</b> It does not win the spreadsheet comparison. It wins the near-term sales argument: intuitive demand, identifiable family buyers, a clearer trust proposition and stronger founding-team fit.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pitch-slide" data-route="proof" aria-labelledby="title-proof">
+      <header class="slide-head">
+        <div class="eyebrow">Launch and defensibility</div>
+        <h2 id="title-proof">Win one aged-care community - then replicate</h2>
+        <p class="lede">Start with families who value continuity, build local care worker density and earn referrals before expanding the footprint or entering another scheme.</p>
+      </header>
+      <div class="content proof-grid">
+        <article class="launch-path">
+          <span class="eyebrow">The launch path</span><h3>A narrow aged-care wedge before breadth</h3>
+          <div class="path-list" id="pathList">
+            <div class="path-step on"><i>01</i><div><b>Choose the family problem</b><span>One city. Continuity-led home support. A clear reason to switch.</span></div></div>
+            <div class="path-step"><i>02</i><div><b>Build supply first</b><span>Screen a strong local pool before scaling demand.</span></div></div>
+            <div class="path-step"><i>03</i><div><b>Enter through trusted channels</b><span>Families, care finders, GPs and hospital discharge relationships.</span></div></div>
+            <div class="path-step"><i>04</i><div><b>Replicate the hub</b><span>Only after retention, economics, product and quality are proven.</span></div></div>
+          </div>
+        </article>
+        <article class="moat">
+          <span class="eyebrow">The durable moat</span><h3>Trust compounds before software does</h3>
+          <div class="moat-core"><b>The quality graph</b><span>Who works well for whom - and why</span></div>
+          <div class="moat-orbit">
+            <div class="moat-node"><b>Continuity</b><span>Preferred workers stay</span></div>
+            <div class="moat-node"><b>Worker loyalty</b><span>Better experience attracts supply</span></div>
+            <div class="moat-node"><b>Better matching</b><span>Fit improves with evidence</span></div>
+            <div class="moat-node"><b>Clinical governance</b><span>Quality becomes visible and auditable</span></div>
+          </div>
+          <div class="triple-gate"><span>economics proven</span><span>platform proven</span><span>quality proven</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="pitch-slide" data-route="invest" aria-labelledby="title-invest">
+      <header class="slide-head">
+        <div class="eyebrow">Capital strategy</div>
+        <h2 id="title-invest">Fund the first aged-care hub and prove the model</h2>
+        <p class="lede">The seed buys Category 4 readiness, a strong local care worker network and enough time to prove that families will choose and keep Good Company.</p>
+      </header>
+      <div class="content">
+        <div class="ask-grid">
+          <article class="ask-hero">
+            <span class="eyebrow">Aged-care base case</span>
+            <div class="ask-amount">~$2.8m</div>
+            <p>Current planning requirement for one Support at Home launch hub, subject to market, workforce, regulatory and overhead validation.</p>
+            <div class="ask-principle"><b>Raise for the gate.</b><br>Scale from proof.</div>
+          </article>
+          <article class="allocation">
+            <h3>What the capital proves</h3>
+            <div class="allocation-row"><div class="top"><b>People runway</b><b>≈ 45–55%</b></div><div class="track"><i style="width:52%;background:var(--pine)"></i></div><p>Care operations, quality, governance and launch support.</p></div>
+            <div class="allocation-row"><div class="top"><b>Platform MVP</b><b>≈ 30–40%</b></div><div class="track"><i style="width:36%;background:var(--honey)"></i></div><p>Matching, rostering, records, claims and compliance rails.</p></div>
+            <div class="allocation-row"><div class="top"><b>Setup + contingency</b><b>≈ 10–20%</b></div><div class="track"><i style="width:15%;background:var(--sage)"></i></div><p>Registration, audit, insurance, legal and execution buffer.</p></div>
+          </article>
+        </div>
+        <div class="closing">
+          <div><h3>Build the aged-care company families choose to keep.</h3><p>A trusted local workforce. A safer operating model. One clear place for older people and families.</p></div>
+          <button class="close-btn" id="discussionBtn">Open investor discussion</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span class="stepmeta"><b id="stepNumber">01 / 08</b> · <span id="stepTitle">The thesis</span></span>
+    <button class="modebtn" id="presenterBtn">Presenter view</button>
+    <span class="key">←</span><span class="key">→</span>
+    <button class="navbtn" id="prevBtn">← Back</button>
+    <button class="navbtn primary" id="nextBtn">Why aged care →</button>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="evidenceDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+  <div class="drawer-head"><h2 id="drawerTitle">Evidence &amp; assumptions</h2><button class="close" id="drawerClose" aria-label="Close evidence">×</button></div>
+  <div id="evidenceContent"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const routes = [
+    {id:"thesis", title:"The thesis"},
+    {id:"problem", title:"Why aged care"},
+    {id:"recipient", title:"The experience of receiving support"},
+    {id:"helper", title:"The care worker experience"},
+    {id:"matching", title:"The match"},
+    {id:"economics", title:"Business model"},
+    {id:"proof", title:"Proof and moat"},
+    {id:"invest", title:"The investment"}
+  ];
+
+  const evidence = {
+    thesis:{
+      note:"The venture is now explicitly aged-care first: a Support at Home provider with a software advantage, not a pure marketplace or SaaS licensing business.",
+      sources:["docs/Aged-Care-First-Variant.md - aged-care thesis and sequencing","docs/Good-Company-Research.md - managed-marketplace model","docs/Single-Surface-Care-App-Research.md - unified older-person experience"]
+    },
+    problem:{
+      note:"The decision reflects market testing: aged care is easier to understand and sell. The economic comparison still favours NDIS, but the aged-care demand story, buyer and emotional stakes are immediately legible.",
+      sources:["Founding-team market-testing conclusion supplied July 2026","docs/Aged-Care-First-Variant.md §§2–5","docs/Good-Company-Research.md - continuity and trust thesis"]
+    },
+    recipient:{
+      note:"This is an illustrative aged-care product concept. Voice is one access path alongside large touch controls, family proxy access and a human telephone option. Matching remains explainable and overridable.",
+      sources:["docs/Single-Surface-Care-App-Research.md","docs/Good-Company-Research.md §§4 and 7"]
+    },
+    helper:{
+      note:"Worker experience is treated as a supply strategy: better-fit work, faster payment, less administration and fair choice should improve recruitment and retention. Work outlook ranges are illustrative and would need live demand, availability, acceptance, cancellation and rate data before use.",
+      sources:["docs/Aged-Care-First-Variant.md §4","docs/Good-Company-Research.md §§4, 7 and 8","aged-care workforce-cost and classification materials"]
+    },
+    matching:{
+      note:"The score is illustrative, not a production algorithm. A real system would require governance, bias testing, documented criteria, human review and older-person override.",
+      sources:["docs/Good-Company-Research.md §7 - assistive intelligence principles","docs/Single-Surface-Care-App-Research.md - accessibility and orchestration"]
+    },
+    economics:{
+      note:"Numbers are rounded planning estimates reconciled on 28 July 2026. Aged care is selected despite weaker standalone economics because the team believes market legibility and sales execution outweigh the spreadsheet advantage at entry.",
+      sources:["aged-care/operation/model/unit-economics.md","aged-care/operation/model/startup-funding.md","docs/Good-Company-Economics-Summary.html","docs/Aged-Care-First-Variant.md §2"]
+    },
+    proof:{
+      note:"The launch recommendation prioritises one Support at Home hub, a narrow family problem and local care worker density. Technology is not considered sufficient evidence to expand.",
+      sources:["docs/Aged-Care-First-Variant.md §§4–7","docs/Action-Plan.md","aged-care/operation/model/operating-model.md"]
+    },
+    invest:{
+      note:"The ~$2.8m requirement is a current aged-care planning estimate, not an offer or forecast. The first city, workforce mix, acquisition channels and overhead still require validation.",
+      sources:["aged-care/operation/model/startup-funding.md","aged-care/operation/model/unit-economics.md","docs/Good-Company-Economics-Summary.html"]
+    }
+  };
+
+  const state = {
+    index:0,
+    presenter:false,
+    request:"Tuesday morning. Someone I know, who can cook with me.",
+    requestType:"cooking",
+    radius:8,
+    times:new Set(["morning"]),
+    skills:new Set(["cooking","community","recurring"]),
+    priority:"continuity",
+    accepted:false,
+    model:"aged",
+    participants:100
+  };
+
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+  const stage = $("#stage");
+  const toast = $("#toast");
+  let toastTimer;
+
+  function showToast(message){
+    toast.textContent = message;
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("on"), 2300);
+  }
+
+  function routeFromHash(){
+    const id = location.hash.replace(/^#\/?/,"");
+    const idx = routes.findIndex(r => r.id === id);
+    return idx >= 0 ? idx : 0;
+  }
+
+  function showSlide(index, updateHash=true){
+    state.index = Math.max(0,Math.min(routes.length-1,index));
+    const route = routes[state.index];
+    $$(".pitch-slide").forEach(s => s.classList.toggle("active",s.dataset.route===route.id));
+    $$("#chapterNav button").forEach(b => {
+      const active = b.dataset.route===route.id;
+      b.toggleAttribute("aria-current",active);
+      if(active) b.setAttribute("aria-current","page");
+    });
+    $("#progressFill").style.width = `${((state.index+1)/routes.length)*100}%`;
+    $("#stepNumber").textContent = `${String(state.index+1).padStart(2,"0")} / ${String(routes.length).padStart(2,"0")}`;
+    $("#stepTitle").textContent = route.title;
+    $("#prevBtn").disabled = state.index===0;
+    $("#prevBtn").style.opacity = state.index===0 ? ".45" : "1";
+    $("#nextBtn").textContent = state.index===routes.length-1 ? "Back to beginning ↺" : `${routes[state.index+1].title} →`;
+    stage.scrollTop = 0;
+    if(updateHash && location.hash !== `#/${route.id}`) history.pushState(null,"",`#/${route.id}`);
+    updateEvidence();
+    document.title = `Good Company - ${route.title}`;
+  }
+
+  $("#chapterNav").addEventListener("click",e => {
+    const btn=e.target.closest("button[data-route]");
+    if(btn) showSlide(routes.findIndex(r=>r.id===btn.dataset.route));
+  });
+  $("#prevBtn").addEventListener("click",()=>showSlide(state.index-1));
+  $("#nextBtn").addEventListener("click",()=>showSlide(state.index===routes.length-1?0:state.index+1));
+  window.addEventListener("hashchange",()=>showSlide(routeFromHash(),false));
+
+  document.addEventListener("keydown",e => {
+    const tag=document.activeElement?.tagName;
+    if(["INPUT","TEXTAREA","SELECT"].includes(tag)) return;
+    if(e.key==="ArrowRight" || e.key==="PageDown" || e.key===" "){e.preventDefault();showSlide(Math.min(routes.length-1,state.index+1));}
+    if(e.key==="ArrowLeft" || e.key==="PageUp"){e.preventDefault();showSlide(Math.max(0,state.index-1));}
+    if(e.key==="Home"){e.preventDefault();showSlide(0);}
+    if(e.key==="End"){e.preventDefault();showSlide(routes.length-1);}
+    if(e.key.toLowerCase()==="e") toggleDrawer(true);
+    if(e.key.toLowerCase()==="p") togglePresenter();
+    if(e.key==="Escape") toggleDrawer(false);
+  });
+
+  $("#themeBtn").addEventListener("click",()=>{
+    const dark=document.documentElement.dataset.theme==="dark";
+    document.documentElement.dataset.theme=dark?"light":"dark";
+  });
+
+  $("#fullBtn").addEventListener("click",async()=>{
+    try{
+      if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    }catch(_){showToast("Full screen is not available in this browser.");}
+  });
+
+  function togglePresenter(force){
+    state.presenter = typeof force==="boolean" ? force : !state.presenter;
+    document.body.classList.toggle("presenter",state.presenter);
+    $("#presenterBtn").textContent=state.presenter?"Show chapters":"Presenter view";
+  }
+  $("#presenterBtn").addEventListener("click",()=>togglePresenter());
+
+  const drawer=$("#evidenceDrawer"),scrim=$("#scrim");
+  function updateEvidence(){
+    const item=evidence[routes[state.index].id];
+    $("#evidenceContent").innerHTML=`
+      <div class="drawer-note"><b>How to read this chapter</b><p>${item.note}</p></div>
+      <h3>Working sources</h3>
+      <ul>${item.sources.map(s=>`<li>${s}</li>`).join("")}</ul>
+      <h3>Important status</h3>
+      <p>Working research and planning material only. Not legal, financial, regulatory or investment advice. Product screens and matching scores are illustrative.</p>`;
+  }
+  function toggleDrawer(open){
+    const next=typeof open==="boolean"?open:!drawer.classList.contains("open");
+    drawer.classList.toggle("open",next);scrim.classList.toggle("on",next);
+    drawer.setAttribute("aria-hidden",String(!next));
+    if(next) $("#drawerClose").focus();
+  }
+  $("#evidenceBtn").addEventListener("click",()=>toggleDrawer());
+  $("#drawerClose").addEventListener("click",()=>toggleDrawer(false));
+  scrim.addEventListener("click",()=>toggleDrawer(false));
+
+  function classifyRequest(text){
+    const t=text.toLowerCase();
+    let type="cooking";
+    if(t.includes("appointment") || t.includes("transport")) type="transport";
+    if(t.includes("greek") || t.includes("language")) type="language";
+    state.requestType=type;
+    state.request=text;
+    let name="Jordan M.", time="Tuesday · 10:00 am · 12 minutes away", score=94;
+    let reasons=["known care worker","cooking support","inside preferred time"];
+    let signals="need · time · location · continuity · accessibility · urgency";
+    if(type==="transport"){
+      name="Casey R.";time="Tomorrow · 1:30 pm · 9 minutes away";score=91;
+      reasons=["transport verified","appointment window","reliable arrival"];
+      signals="transport · appointment time · location · mobility needs · backup";
+    }else if(type==="language"){
+      name="Elena P.";time="Thursday · 11:00 am · recurring weekly";score=96;
+      reasons=["Greek speaker","recurring availability","cultural preference"];
+      signals="language · culture · recurring pattern · location · continuity";
+    }
+    $("#transcriptText").textContent=`“${text}”`;
+    $("#recipientMatchName").textContent=name;
+    $("#recipientMatchTime").textContent=time;
+    $("#recipientScore").textContent=`${score}% fit`;
+    $("#recipientReasons").innerHTML=reasons.map(r=>`<span>${r}</span>`).join("");
+    $("#demandSignals").textContent=signals;
+    updateMatching();
+  }
+
+  $$(".chip[data-request]").forEach(btn=>btn.addEventListener("click",()=>{
+    $$(".chip[data-request]").forEach(b=>b.classList.toggle("on",b===btn));
+    classifyRequest(btn.dataset.request);
+  }));
+
+  function simulateVoice(){
+    const samples=[
+      "Tuesday morning. Someone I know, who can cook with me.",
+      "Tomorrow afternoon. I need help getting to an appointment.",
+      "This week. Someone who speaks Greek and can visit regularly."
+    ];
+    const next=samples[(samples.indexOf(state.request)+1)%samples.length];
+    $("#voiceBtn").classList.add("listening");$("#voiceBtnLabel").textContent="LISTENING…";
+    $("#voiceHint").textContent="Listening for your request…";
+    setTimeout(()=>{
+      $("#voiceBtn").classList.remove("listening");$("#voiceBtnLabel").textContent="TAP TO SPEAK";
+      $("#voiceHint").textContent="Request understood. You can change it or speak again.";
+      classifyRequest(next);showToast("Request converted into matching signals.");
+    },1050);
+  }
+
+  $("#voiceBtn").addEventListener("click",()=>{
+    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SpeechRecognition){simulateVoice();return;}
+    try{
+      const recognition=new SpeechRecognition();
+      recognition.lang="en-AU";recognition.interimResults=false;recognition.maxAlternatives=1;
+      $("#voiceBtn").classList.add("listening");$("#voiceBtnLabel").textContent="LISTENING…";
+      $("#voiceHint").textContent="Speak naturally. Nothing is submitted without confirmation.";
+      recognition.onresult=e=>classifyRequest(e.results[0][0].transcript);
+      recognition.onerror=()=>{showToast("Microphone unavailable - showing the scripted demonstration.");simulateVoice();};
+      recognition.onend=()=>{$("#voiceBtn").classList.remove("listening");$("#voiceBtnLabel").textContent="TAP TO SPEAK";};
+      recognition.start();
+    }catch(_){simulateVoice();}
+  });
+  $("#hearBtn").addEventListener("click",()=>{
+    const message=`Best match. ${$("#recipientMatchName").textContent}. ${$("#recipientMatchTime").textContent}. ${$("#recipientReasons").textContent}.`;
+    if("speechSynthesis" in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(message));}
+    else showToast(message);
+  });
+  $("#humanBtn").addEventListener("click",()=>showToast("A care coordinator would join here - no chatbot dead end."));
+
+  function updateHelper(){
+    const morning=state.times.has("morning");
+    const skill=state.skills.has(state.requestType==="transport"?"transport":"cooking");
+    const inRadius=state.radius>=5;
+    const recurring=state.skills.has("recurring");
+    const eligible=morning&&skill&&inRadius;
+    const reasons=[];
+    if(morning) reasons.push("inside your hours"); else reasons.push("outside selected hours");
+    if(inRadius) reasons.push("within travel radius"); else reasons.push("outside travel radius");
+    if(skill) reasons.push(`${state.requestType==="transport"?"transport":"cooking"} skill`); else reasons.push("skill not selected");
+    if(recurring) reasons.push("recurring preference");
+    $("#radiusValue").textContent=state.radius;$("#helperRadius").textContent=state.radius;$("#engineRadius").textContent=`${state.radius} KM`;
+    $("#helperAvailability").textContent=state.times.size?`AVAILABLE ${morning?"9:00–2:00":"SELECTED PERIODS"}`:"NOT CURRENTLY AVAILABLE";
+    $("#engineAvailability").textContent=state.times.size?[...state.times].join(" + ").toUpperCase():"OFFLINE";
+    $("#engineSkills").textContent=[...state.skills].filter(s=>s!=="recurring").join(" + ").toUpperCase()||"NONE SELECTED";
+    $("#eligibleBadge").textContent=eligible?"STRONG FIT":"NOT CURRENTLY ELIGIBLE";
+    $("#eligibleBadge").classList.toggle("no",!eligible);
+    $("#helperWhy").textContent=`WHY YOU: known person · ${reasons.join(" · ")}`;
+    $("#acceptBtn").disabled=!eligible;
+    $("#acceptBtn").style.opacity=eligible?"1":".45";
+    const timeCount=state.times.size;
+    const serviceSkillCount=[...state.skills].filter(s=>s!=="recurring").length;
+    const radiusLift=Math.round((state.radius-8)*.6);
+    const outlookLow=Math.max(4,10+(timeCount*3)+(serviceSkillCount*2)+(recurring?1:0)+radiusLift);
+    const outlookHigh=Math.max(outlookLow+3,outlookLow+6+(Math.max(0,timeCount-1)*2));
+    const incomeLow=Math.round((outlookLow*58)/50)*50;
+    const incomeHigh=Math.round((outlookHigh*58)/50)*50;
+    const demandScore=(timeCount*2)+serviceSkillCount+(recurring?2:0)+(state.radius>=8?2:0);
+    const demandLabel=demandScore>=8?"High":demandScore>=5?"Moderate":"Limited";
+    const outlookTip=!state.times.has("afternoon")
+      ?"Open Tuesday afternoons to add approximately 3-5 hours"
+      :state.radius<10
+        ?"Increase travel to 10 km to see more nearby work"
+        :!recurring
+          ?"Enable recurring care to improve weekly stability"
+          :"Your current settings align strongly with local demand";
+    $("#outlookHours").textContent=`${outlookLow}-${outlookHigh} hrs/week`;
+    $("#outlookIncome").textContent=`Estimated $${incomeLow.toLocaleString("en-AU")}-$${incomeHigh.toLocaleString("en-AU")}/week`;
+    $("#outlookDemand").textContent=`${demandLabel} demand within ${state.radius} km`;
+    $("#outlookTip").textContent=outlookTip;
+    updateMatching();
+  }
+
+  $("#availabilityToggles").addEventListener("click",e=>{
+    const btn=e.target.closest("button[data-time]");if(!btn)return;
+    const key=btn.dataset.time;
+    state.times.has(key)?state.times.delete(key):state.times.add(key);
+    btn.setAttribute("aria-pressed",String(state.times.has(key)));updateHelper();
+  });
+  $("#skillToggles").addEventListener("click",e=>{
+    const btn=e.target.closest("button[data-skill]");if(!btn)return;
+    const key=btn.dataset.skill;
+    state.skills.has(key)?state.skills.delete(key):state.skills.add(key);
+    btn.setAttribute("aria-pressed",String(state.skills.has(key)));updateHelper();
+  });
+  $("#radiusRange").addEventListener("input",e=>{state.radius=Number(e.target.value);updateHelper();});
+  $("#acceptBtn").addEventListener("click",()=>{
+    state.accepted=true;$("#acceptBtn").textContent="Accepted ✓";$("#eligibleBadge").textContent="SHIFT RESERVED";
+    showToast("The older person or family can now confirm the familiar care worker.");
+  });
+  $("#declineBtn").addEventListener("click",()=>showToast("Declining improves future recommendations - without penalising the care worker."));
+
+  function updateMatching(){
+    const morning=state.times.has("morning");
+    const skill=state.skills.has(state.requestType==="transport"?"transport":"cooking") || state.requestType==="language";
+    const inRadius=state.radius>=5;
+    const recurring=state.skills.has("recurring");
+    let score=44+(morning?15:0)+(skill?15:0)+(inRadius?12:0)+(recurring?8:0);
+    if(state.priority==="continuity") score+=10;
+    if(state.priority==="balanced") score+=7;
+    if(state.priority==="fastest") score+=4;
+    score=Math.max(42,Math.min(98,score));
+    $("#matchScore").textContent=score;
+    $("#scoreRing").style.setProperty("--score",score);
+    const notes={
+      continuity:"Jordan ranks first because an established relationship outweighs a marginally shorter journey.",
+      balanced:"The recommendation balances relationship history, skills, travel and current availability.",
+      fastest:"The nearest currently eligible care worker rises, while the older person retains the right to wait for someone familiar."
+    };
+    $("#engineNote").textContent=notes[state.priority];
+  }
+  $("#priorityButtons").addEventListener("click",e=>{
+    const btn=e.target.closest("button[data-priority]");if(!btn)return;
+    state.priority=btn.dataset.priority;
+    $$("#priorityButtons button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    updateMatching();
+  });
+
+  const models={
+    aged:{label:"Aged care",contribution:6888,overhead:670000,breakEven:97,seed:2800000,accent:"var(--aged)",verdict:"<b>Decision: aged care first.</b> It has weaker standalone economics, but a clearer buyer, a more intuitive demand story, stronger team fit and a better near-term sales path."},
+    ndis:{label:"NDIS",contribution:10383,overhead:580000,breakEven:56,seed:2320000,accent:"var(--ndis)",verdict:"<b>NDIS remains the stronger spreadsheet model.</b> It is retained as a comparison and potential later adjacency, not the launch narrative."},
+    fusion:{label:"Fused 50/50",contribution:8636,overhead:975000,breakEven:113,seed:3600000,accent:"var(--fusion)",verdict:"<b>Fusion remains a later architecture option.</b> The platform stays funding-agnostic, but the company will earn expansion from an aged-care operating proof."}
+  };
+  const money=n=>{
+    const sign=n<0?"−":"";
+    const a=Math.abs(n);
+    if(a>=1000000) return `${sign}$${(a/1000000).toFixed(2)}m`;
+    if(a>=100000) return `${sign}$${Math.round(a/1000)}k`;
+    if(a>=1000) return `${sign}$${(a/1000).toFixed(1)}k`;
+    return `${sign}$${Math.round(a)}`;
+  };
+  function updateEconomics(){
+    const m=models[state.model],ebitda=state.participants*m.contribution-m.overhead;
+    $("#participantsValue").textContent=state.participants;
+    $("#econContribution").textContent=money(m.contribution);
+    $("#econOverhead").textContent=money(m.overhead);
+    $("#econBreakeven").textContent=m.breakEven;
+    $("#econEbitda").textContent=money(ebitda);
+    $("#econEbitda").style.color=ebitda>=0?"var(--good)":"var(--bad)";
+    $("#econStatus").textContent=ebitda>=0
+      ? (ebitda<m.overhead*.1?"marginally above mature break-even":"above mature break-even")
+      : "below mature break-even";
+    $("#econVerdict").innerHTML=m.verdict+` <span class="nowrap">Base seed: <b>${money(m.seed)}</b>.</span>`;
+    $$(".econ-kpi").forEach(k=>k.style.borderTopColor=m.accent);
+  }
+  $("#modelToggle").addEventListener("click",e=>{
+    const btn=e.target.closest("button[data-model]");if(!btn)return;
+    state.model=btn.dataset.model;
+    $$("#modelToggle button").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+    updateEconomics();
+  });
+  $("#participantsRange").addEventListener("input",e=>{state.participants=Number(e.target.value);updateEconomics();});
+
+  $("#pathList").addEventListener("click",e=>{
+    const step=e.target.closest(".path-step");if(!step)return;
+    $$("#pathList .path-step").forEach(s=>s.classList.toggle("on",s===step));
+  });
+  $("#discussionBtn").addEventListener("click",()=>{
+    toggleDrawer(true);
+    $("#drawerTitle").textContent="Investor discussion";
+    $("#evidenceContent").innerHTML=`
+      <div class="drawer-note"><b>The proposed discussion</b><p>What must be true for Good Company to earn the right to launch - and what evidence should unlock the next tranche of capital?</p></div>
+      <h3>Immediate diligence</h3>
+      <ul><li>Choose the first city and continuity-led family wedge.</li><li>Validate older-person demand, family buying behaviour and the initial care-worker supply source.</li><li>Replace estimated overhead with named roles and supplier quotes.</li><li>Confirm Category 4 registration, workforce-classification and insurance design.</li><li>Test whether continuity, care-management efficiency and private pay support the proposed contribution.</li></ul>
+      <h3>Capital principle</h3><p>Fund the evidence gate. Expand only after economics, platform and quality are proven together.</p>`;
+  });
+
+  classifyRequest(state.request);
+  updateHelper();
+  updateEconomics();
+  showSlide(routeFromHash(),false);
+})();
+</script>
+</body>
+</html>
