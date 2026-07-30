@@ -120,6 +120,7 @@
   .voicebtn{border:0;border-radius:18px;background:var(--honey);color:var(--pine-deep);cursor:pointer;display:flex;min-height:142px;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-family:var(--mono);font-weight:800;font-size:10px;letter-spacing:.05em}
   .voicebtn:hover{filter:saturate(1.08);transform:translateY(-1px)}
   .voicebtn.listening{animation:pulse 1s infinite;background:var(--rust);color:#fff}
+  .voicebtn #voiceBtnLabel{margin-top:20px;line-height:1.25;position:relative}
   @keyframes pulse{50%{box-shadow:0 0 0 11px color-mix(in srgb,var(--rust) 17%,transparent)}}
   .mic{width:34px;height:48px;border-radius:18px;background:currentColor;position:relative}
   .mic:after{content:"";position:absolute;width:4px;height:15px;left:15px;bottom:-12px;background:currentColor;box-shadow:-10px 10px 0 -1px currentColor,10px 10px 0 -1px currentColor}
@@ -970,12 +971,25 @@
     if(!SpeechRecognition){simulateVoice();return;}
     try{
       const recognition=new SpeechRecognition();
+      let usingFallback=false, heardResult=false;
       recognition.lang="en-AU";recognition.interimResults=false;recognition.maxAlternatives=1;
       $("#voiceBtn").classList.add("listening");$("#voiceBtnLabel").textContent="LISTENING…";
       $("#voiceHint").textContent="Speak naturally. Nothing is submitted without confirmation.";
-      recognition.onresult=e=>classifyRequest(e.results[0][0].transcript);
-      recognition.onerror=()=>{showToast("Microphone unavailable - showing the scripted demonstration.");simulateVoice();};
-      recognition.onend=()=>{$("#voiceBtn").classList.remove("listening");$("#voiceBtnLabel").textContent="TAP TO SPEAK";};
+      recognition.onresult=e=>{
+        heardResult=true;
+        classifyRequest(e.results[0][0].transcript);
+        $("#voiceHint").textContent="Request understood. You can change it or speak again.";
+      };
+      recognition.onerror=()=>{
+        usingFallback=true;
+        showToast("Microphone unavailable - showing the scripted demonstration.");
+        simulateVoice();
+      };
+      recognition.onend=()=>{
+        if(usingFallback)return;
+        $("#voiceBtn").classList.remove("listening");$("#voiceBtnLabel").textContent="TAP TO SPEAK";
+        if(!heardResult)$("#voiceHint").textContent="I didn't catch that. Tap to try again.";
+      };
       recognition.start();
     }catch(_){simulateVoice();}
   });
